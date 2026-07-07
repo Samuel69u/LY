@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>حقيبة ظهر رياضية — متجر الحقائب</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css" />
+<script defer src="auth.js"></script>
+<script defer src="checkout.js"></script>
+</head>
+<body>
+
+<header class="nav">
+  <a href="index.html" class="logo">
+    <span class="logo-icon">🎒</span>
+    متجر <span>الحقائب</span>
+  </a>
+  <nav class="crumbs">
+    <a href="index.html">الرئيسية</a> / <a href="index.html#products">الحقائب</a> / <strong>حقيبة ظهر رياضية</strong>
+  </nav>
+</header>
+
+<main class="page">
+  <section class="product">
+
+    <figure>
+      <img
+        src="https://images.unsplash.com/photo-1622560480605-d83c853bc5c3?w=600&q=80"
+        alt="حقيبة ظهر رياضية"
+        width="340"
+        height="340"
+      />
+      <figcaption>حقيبة ظهر رياضية — لون أحمر</figcaption>
+    </figure>
+
+    <div class="details">
+      <h1>حقيبة ظهر رياضية</h1>
+      <div class="rating">★★★★★ <span>4.9 (187 تقييم)</span></div>
+
+      <p class="desc">
+        حقيبة رياضية متعددة الاستخدامات مع جيب مخصص للأحذية وجيب آخر معزول
+        للمشروبات الباردة. مصممة للنشاطات الرياضية والرحلات اليومية إلى
+        النادي.
+      </p>
+
+      <ul class="features">
+        <li>جيب منفصل للأحذية</li>
+        <li>جيب معزول للزجاجة</li>
+        <li>قماش مقاوم للماء</li>
+        <li>أحزمة مبطّنة مريحة</li>
+      </ul>
+
+      <div class="price-row">
+        <span class="price">65</span>
+        <span class="price-unit">د.ل / للقطعة</span>
+        <span class="price-old">95 د.ل</span>
+      </div>
+
+      <form id="orderForm" onsubmit="event.preventDefault(); calculateTotal();">
+        <label for="quantity">الكمية</label>
+        <div class="qty-wrap">
+          <button type="button" class="qty-btn" onclick="stepQty(-1)">−</button>
+          <input type="number" id="quantity" name="quantity" min="1" value="1" required />
+          <button type="button" class="qty-btn" onclick="stepQty(1)">+</button>
+        </div>
+
+        <div class="buttons">
+          <button type="button" class="btn btn-primary" onclick="calculateTotal()">
+            احسب الإجمالي
+          </button>
+          <input type="reset" class="btn btn-reset" value="مسح" onclick="resetTotal()" />
+        </div>
+      </form>
+
+      <div class="total-box">
+        <span class="total-label">السعر الإجمالي</span>
+        <span id="totalDisplay">— د.ل</span>
+      </div>
+    </div>
+
+  </section>
+</main>
+
+<footer>
+  © 2026 متجر الحقائب · توصيل مجاني للطلبات فوق 100 د.ل
+  <div class="credit" dir="ltr">Website created by <strong>Moaz Agila</strong>, under the guideline of <strong>Ghazala El-jadi</strong></div>
+</footer>
+
+<script>
+  function stepQty(delta) {
+    const input = document.getElementById("quantity");
+    let value = parseInt(input.value, 10) || 1;
+    value = Math.max(1, value + delta);
+    input.value = value;
+  }
+
+  function calculateTotal() {
+    let unitPrice = 65;
+    let qtyInput  = document.getElementById("quantity");
+    let quantity  = parseInt(qtyInput.value, 10);
+
+    if (qtyInput.value === "" || isNaN(quantity) || quantity < 1) {
+      alert("Please enter a valid quantity");
+      return;
+    }
+
+    let subtotal = unitPrice * quantity;
+    let html = "<strong>" + subtotal + " د.ل</strong>";
+
+    if (window.ShopAuth && window.ShopAuth.isEligibleForDiscount()) {
+      let d = window.ShopAuth.applyDiscount(subtotal);
+      html = "<strong>" + d.total + " د.ل</strong>" +
+             "<span class=\"discount-old\">" + subtotal + " د.ل</span>" +
+             "<span class=\"discount-line\">خصم العميل الجديد 15%− (وفّرت " + d.discount + " د.ل)</span>";
+    }
+
+    document.getElementById("totalDisplay").innerHTML = html;
+  }
+
+  function resetTotal() {
+    document.getElementById("totalDisplay").innerHTML = "— د.ل";
+  }
+</script>
+
+</body>
+</html>
